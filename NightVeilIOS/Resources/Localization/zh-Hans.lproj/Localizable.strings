@@ -1,0 +1,16 @@
+"app_name" = "Night Veil";
+"home_title" = "Night Veil";
+"home_subtitle" = "为 iPhone 和 iPad 准备的更柔和夜间模式体验。";
+"status_running" = "遮罩已开启";
+"status_stopped" = "遮罩已关闭";
+"status_capability_unavailable" = "当前方案暂不支持系统级全局变暗。";
+"opacity_label" = "遮罩强度";
+"last_used_format" = "上次使用 %d%%";
+"primary_start" = "开启 Night Veil";
+"primary_stop" = "关闭 Night Veil";
+"primary_permission" = "允许通知后继续";
+"capability_in_app" = "当前 iOS 版本先支持应用内遮罩模式。";
+"capability_shortcuts" = "后续可通过 App Intents 增加快捷入口。";
+"notification_ready" = "通知能力可用。";
+"notification_missing" = "通知权限未开启，系统快捷表面可能受限。";
+"preset_label" = "%d%%";

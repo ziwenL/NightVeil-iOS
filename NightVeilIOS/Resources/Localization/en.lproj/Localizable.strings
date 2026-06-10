@@ -1,0 +1,16 @@
+"app_name" = "Night Veil";
+"home_title" = "Night Veil";
+"home_subtitle" = "A calmer night mode experience for iPhone and iPad.";
+"status_running" = "Veil is on";
+"status_stopped" = "Veil is off";
+"status_capability_unavailable" = "System-wide dimming is unavailable on this platform path.";
+"opacity_label" = "Veil intensity";
+"last_used_format" = "Last used %d%%";
+"primary_start" = "Turn on Night Veil";
+"primary_stop" = "Turn off Night Veil";
+"primary_permission" = "Allow notifications to continue";
+"capability_in_app" = "This iOS build currently supports in-app dimming mode.";
+"capability_shortcuts" = "Shortcuts can be added later through App Intents.";
+"notification_ready" = "Notification controls are available.";
+"notification_missing" = "Notification permission is off, so extra system surfaces may be limited.";
+"preset_label" = "%d%%";
