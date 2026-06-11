@@ -5,6 +5,8 @@ final class MaskPreferencesStore {
         static let lastOpacity = "last_opacity"
         static let isRunning = "is_running"
         static let hasRequestedNotificationPermission = "has_requested_notification_permission"
+        static let managedSystemBrightness = "managed_system_brightness"
+        static let isManagingSystemBrightness = "is_managing_system_brightness"
     }
 
     private let defaults: UserDefaults
@@ -26,5 +28,21 @@ final class MaskPreferencesStore {
     var hasRequestedNotificationPermission: Bool {
         get { defaults.bool(forKey: Keys.hasRequestedNotificationPermission) }
         set { defaults.set(newValue, forKey: Keys.hasRequestedNotificationPermission) }
+    }
+
+    var managedSystemBrightness: Double? {
+        get { defaults.object(forKey: Keys.managedSystemBrightness) as? Double }
+        set {
+            if let newValue {
+                defaults.set(newValue, forKey: Keys.managedSystemBrightness)
+            } else {
+                defaults.removeObject(forKey: Keys.managedSystemBrightness)
+            }
+        }
+    }
+
+    var isManagingSystemBrightness: Bool {
+        get { defaults.bool(forKey: Keys.isManagingSystemBrightness) }
+        set { defaults.set(newValue, forKey: Keys.isManagingSystemBrightness) }
     }
 }

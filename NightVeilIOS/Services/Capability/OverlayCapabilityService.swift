@@ -33,7 +33,10 @@ struct OverlayCapabilityService: OverlayCapabilityServiceProtocol {
             supportsLiveActivity: supportsLiveActivity,
             supportsAppShortcuts: supportsAppShortcuts,
             supportsGlobalOverlay: false,
-            summary: "This iOS scaffold supports in-app dimming first while system-wide overlay parity remains unverified."
+            summary: NSLocalizedString(
+                "capability_in_app",
+                comment: "Foreground dimming capability summary"
+            )
         )
     }
 }

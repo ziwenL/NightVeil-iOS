@@ -9,7 +9,9 @@ struct StartNightVeilIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let store = MaskPreferencesStore()
+        let activityService = MaskLiveActivityService()
         store.isRunning = true
+        await activityService.start(opacity: store.lastOpacity)
         return .result(dialog: "Night Veil was marked as running.")
     }
 }
@@ -20,7 +22,9 @@ struct StopNightVeilIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let store = MaskPreferencesStore()
+        let activityService = MaskLiveActivityService()
         store.isRunning = false
+        await activityService.stop()
         return .result(dialog: "Night Veil was marked as stopped.")
     }
 }
@@ -31,7 +35,11 @@ struct IncreaseNightVeilIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let store = MaskPreferencesStore()
+        let activityService = MaskLiveActivityService()
         store.lastOpacity = MaskOpacity.increase(store.lastOpacity)
+        if store.isRunning {
+            await activityService.update(opacity: store.lastOpacity)
+        }
         return .result(dialog: "Night Veil intensity increased.")
     }
 }
@@ -42,7 +50,11 @@ struct DecreaseNightVeilIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let store = MaskPreferencesStore()
+        let activityService = MaskLiveActivityService()
         store.lastOpacity = MaskOpacity.decrease(store.lastOpacity)
+        if store.isRunning {
+            await activityService.update(opacity: store.lastOpacity)
+        }
         return .result(dialog: "Night Veil intensity decreased.")
     }
 }

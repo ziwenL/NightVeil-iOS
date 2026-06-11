@@ -29,8 +29,18 @@ final class MaskLiveActivityService: MaskLiveActivityServiceProtocol {
         #if canImport(ActivityKit)
         guard #available(iOS 16.1, *) else { return }
 
-        let attributes = MaskLiveActivityAttributes(title: "Night Veil")
         let contentState = MaskLiveActivityAttributes.ContentState(opacity: MaskOpacity.coerce(opacity))
+
+        if activity == nil {
+            activity = Activity<MaskLiveActivityAttributes>.activities.first
+        }
+
+        if let activity {
+            await activity.update(using: contentState)
+            return
+        }
+
+        let attributes = MaskLiveActivityAttributes(title: "Night Veil")
 
         do {
             activity = try Activity.request(
@@ -54,8 +64,12 @@ final class MaskLiveActivityService: MaskLiveActivityServiceProtocol {
 
     func stop() async {
         #if canImport(ActivityKit)
-        guard #available(iOS 16.1, *), let activity else { return }
-        await activity.end(dismissalPolicy: .immediate)
+        guard #available(iOS 16.1, *) else { return }
+
+        let activeActivity = activity ?? Activity<MaskLiveActivityAttributes>.activities.first
+        guard let activeActivity else { return }
+
+        await activeActivity.end(dismissalPolicy: .immediate)
         self.activity = nil
         #endif
     }

@@ -21,7 +21,7 @@ final class MaskHomeStateTests: XCTestCase {
         XCTAssertEqual(state.overlayState, .running)
     }
 
-    func testNotDeterminedNotificationPrefersPermissionAction() {
+    func testNotDeterminedNotificationStillAllowsStartAction() {
         let capability = OverlayCapability(
             supportsInAppDimming: true,
             supportsLiveActivity: false,
@@ -36,7 +36,7 @@ final class MaskHomeStateTests: XCTestCase {
             isRunning: false
         )
 
-        XCTAssertEqual(state.primaryAction, .requestNotificationPermission)
+        XCTAssertEqual(state.primaryAction, .start)
         XCTAssertEqual(state.overlayState, .stopped)
     }
 

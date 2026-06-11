@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct HomeView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var viewModel: HomeViewModel
 
     init(viewModel: HomeViewModel) {
@@ -40,6 +41,9 @@ struct HomeView: View {
         .preferredColorScheme(.dark)
         .onAppear {
             viewModel.onAppear()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            viewModel.handleScenePhase(newPhase)
         }
         .animation(.easeInOut(duration: 0.2), value: viewModel.state.overlayState)
         .animation(.easeInOut(duration: 0.2), value: viewModel.opacity)
@@ -112,6 +116,7 @@ struct HomeView: View {
 
             HStack(spacing: 10) {
                 ForEach(MaskOpacity.presets, id: \.self) { preset in
+                    let isSelected = viewModel.isPresetSelected(preset)
                     Button {
                         viewModel.applyPreset(preset)
                     } label: {
@@ -120,8 +125,8 @@ struct HomeView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                     }
-                    .buttonStyle(.bordered)
-                    .tint(.white)
+                    .buttonStyle(.borderedProminent)
+                    .tint(isSelected ? Color(red: 0.84, green: 0.69, blue: 0.33) : Color.white.opacity(0.18))
                 }
             }
         }
@@ -140,9 +145,11 @@ struct HomeView: View {
                 .font(.system(size: 14, weight: .medium, design: .rounded))
                 .foregroundStyle(Color.white.opacity(0.78))
 
-            Text(viewModel.capability.supportsLiveActivity
-                 ? NSLocalizedString("notification_ready", comment: "Notification ready")
-                 : NSLocalizedString("notification_missing", comment: "Notification missing"))
+            Text(viewModel.brightnessModeText)
+                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .foregroundStyle(Color.white.opacity(0.66))
+
+            Text(viewModel.notificationStatusText)
                 .font(.system(size: 14, weight: .medium, design: .rounded))
                 .foregroundStyle(Color.white.opacity(0.66))
 
@@ -166,12 +173,14 @@ struct HomeView: View {
 }
 
 #Preview {
+    let previewStore = MaskPreferencesStore()
     HomeView(
         viewModel: HomeViewModel(
-            preferencesStore: MaskPreferencesStore(),
+            preferencesStore: previewStore,
             notificationPermissionService: NotificationPermissionService(),
             capabilityService: OverlayCapabilityService(),
-            liveActivityService: MaskLiveActivityService()
+            liveActivityService: MaskLiveActivityService(),
+            brightnessService: MaskBrightnessService(preferencesStore: previewStore)
         )
     )
 }

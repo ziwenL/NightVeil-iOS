@@ -9,8 +9,9 @@
 "primary_start" = "开启 Night Veil";
 "primary_stop" = "关闭 Night Veil";
 "primary_permission" = "允许通知后继续";
-"capability_in_app" = "当前 iOS 版本先支持应用内遮罩模式。";
-"capability_shortcuts" = "后续可通过 App Intents 增加快捷入口。";
+"capability_in_app" = "Night Veil 当前会在前台结合遮罩与临时降低屏幕亮度来增强变暗效果。";
+"capability_shortcuts" = "快捷指令可以切换和调整 Night Veil 的已保存状态，但 iOS 依然不能像 Android 那样长期保持真正的系统级全局遮罩。";
+"brightness_mode_foreground" = "Night Veil 运行时会临时调低屏幕亮度，并在应用离开前台或手动停止时尽量恢复。";
 "notification_ready" = "通知能力可用。";
 "notification_missing" = "通知权限未开启，系统快捷表面可能受限。";
 "preset_label" = "%d%%";

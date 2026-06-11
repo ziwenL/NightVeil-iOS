@@ -19,11 +19,13 @@
 		A1000001000000000000000A /* OverlayCapabilityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000101000000000000000A /* OverlayCapabilityService.swift */; };
 		A1000001000000000000000B /* MaskLiveActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000101000000000000000B /* MaskLiveActivityService.swift */; };
 		A1000001000000000000000C /* MaskAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000101000000000000000C /* MaskAppIntents.swift */; };
+		A10000010000000000000014 /* MaskBrightnessService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001010000000000000060 /* MaskBrightnessService.swift */; };
 		A1000001000000000000000D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000101000000000000000D /* Assets.xcassets */; };
 		A1000001000000000000000E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1000101000000000000000E /* Localizable.strings */; };
 		A1000001000000000000000F /* MaskOpacityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001010000000000000010 /* MaskOpacityTests.swift */; };
 		A10000010000000000000010 /* MaskHomeStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001010000000000000011 /* MaskHomeStateTests.swift */; };
 		A10000010000000000000011 /* OverlayCapabilityServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001010000000000000012 /* OverlayCapabilityServiceTests.swift */; };
+		A10000010000000000000015 /* MaskBrightnessServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001010000000000000061 /* MaskBrightnessServiceTests.swift */; };
 		A10000010000000000000012 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1000101000000000000001A /* XCTest.framework */; };
 /* End PBXBuildFile section */
 
@@ -50,6 +52,8 @@
 		A1000101000000000000000A /* OverlayCapabilityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayCapabilityService.swift; sourceTree = "<group>"; };
 		A1000101000000000000000B /* MaskLiveActivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaskLiveActivityService.swift; sourceTree = "<group>"; };
 		A1000101000000000000000C /* MaskAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaskAppIntents.swift; sourceTree = "<group>"; };
+		A10001010000000000000060 /* MaskBrightnessService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaskBrightnessService.swift; sourceTree = "<group>"; };
+		A10001010000000000000061 /* MaskBrightnessServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaskBrightnessServiceTests.swift; sourceTree = "<group>"; };
 		A1000101000000000000000D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1000101000000000000000E /* Localizable.strings */ = {isa = PBXVariantGroup; children = (A1000101000000000000000F /* en */, A10001010000000000000010 /* zh-Hans */, ); name = Localizable.strings; sourceTree = "<group>"; };
 		A1000101000000000000000F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -114,6 +118,7 @@
 				A10001010000000000000011 /* MaskOpacityTests.swift */,
 				A10001010000000000000012 /* MaskHomeStateTests.swift */,
 				A10001010000000000000013 /* OverlayCapabilityServiceTests.swift */,
+				A10001010000000000000061 /* MaskBrightnessServiceTests.swift */,
 				A10001010000000000000015 /* Info.plist */,
 			);
 		};
@@ -177,6 +182,7 @@
 				A1000101000000000000002E /* Permission */,
 				A1000101000000000000002F /* Capability */,
 				A10001010000000000000030 /* Activity */,
+				A10001010000000000000062 /* Display */,
 				A10001010000000000000031 /* Shortcuts */,
 			);
 		};
@@ -221,6 +227,14 @@
 			sourceTree = "<group>";
 			children = (
 				A1000101000000000000000B /* MaskLiveActivityService.swift */,
+			);
+		};
+		A10001010000000000000062 /* Display */ = {
+			isa = PBXGroup;
+			path = Display;
+			sourceTree = "<group>";
+			children = (
+				A10001010000000000000060 /* MaskBrightnessService.swift */,
 			);
 		};
 		A10001010000000000000031 /* Shortcuts */ = {
@@ -351,6 +365,7 @@
 				A10000010000000000000009 /* NotificationPermissionService.swift in Sources */,
 				A1000001000000000000000A /* OverlayCapabilityService.swift in Sources */,
 				A1000001000000000000000B /* MaskLiveActivityService.swift in Sources */,
+				A10000010000000000000014 /* MaskBrightnessService.swift in Sources */,
 				A1000001000000000000000C /* MaskAppIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -362,6 +377,7 @@
 				A1000001000000000000000F /* MaskOpacityTests.swift in Sources */,
 				A10000010000000000000010 /* MaskHomeStateTests.swift in Sources */,
 				A10000010000000000000011 /* OverlayCapabilityServiceTests.swift in Sources */,
+				A10000010000000000000015 /* MaskBrightnessServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

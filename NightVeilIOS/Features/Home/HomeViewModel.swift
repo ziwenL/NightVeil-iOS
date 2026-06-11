@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import SwiftUI
 
 @MainActor
 final class HomeViewModel: ObservableObject {
@@ -12,17 +13,20 @@ final class HomeViewModel: ObservableObject {
     private let notificationPermissionService: NotificationPermissionServiceProtocol
     private let capabilityService: OverlayCapabilityServiceProtocol
     private let liveActivityService: MaskLiveActivityServiceProtocol
+    private let brightnessService: MaskBrightnessServiceProtocol
 
     init(
         preferencesStore: MaskPreferencesStore,
         notificationPermissionService: NotificationPermissionServiceProtocol,
         capabilityService: OverlayCapabilityServiceProtocol,
-        liveActivityService: MaskLiveActivityServiceProtocol
+        liveActivityService: MaskLiveActivityServiceProtocol,
+        brightnessService: MaskBrightnessServiceProtocol
     ) {
         self.preferencesStore = preferencesStore
         self.notificationPermissionService = notificationPermissionService
         self.capabilityService = capabilityService
         self.liveActivityService = liveActivityService
+        self.brightnessService = brightnessService
 
         let initialCapability = capabilityService.currentCapability()
         let initialNotificationStatus: NotificationPermissionStatus = preferencesStore.hasRequestedNotificationPermission ? .denied : .notDetermined
@@ -39,10 +43,19 @@ final class HomeViewModel: ObservableObject {
     }
 
     func onAppear() {
-        Task {
-            capability = capabilityService.currentCapability()
-            notificationStatus = await notificationPermissionService.authorizationStatus()
+        handleScenePhase(.active)
+    }
+
+    func handleScenePhase(_ phase: ScenePhase) {
+        switch phase {
+        case .active:
+            Task { await refreshFromSystem(resumeRunningSession: true) }
+        case .inactive, .background:
+            brightnessService.suspend()
+            syncFromPreferences()
             recalculateState()
+        @unknown default:
+            break
         }
     }
 
@@ -69,6 +82,7 @@ final class HomeViewModel: ObservableObject {
         preferencesStore.lastOpacity = safeValue
 
         if preferencesStore.isRunning {
+            brightnessService.update(opacity: safeValue)
             Task { await liveActivityService.update(opacity: safeValue) }
         }
 
@@ -96,6 +110,23 @@ final class HomeViewModel: ObservableObject {
         }
     }
 
+    var brightnessModeText: String {
+        NSLocalizedString("brightness_mode_foreground", comment: "Foreground dimming explanation")
+    }
+
+    var notificationStatusText: String {
+        switch notificationStatus {
+        case .authorized:
+            return NSLocalizedString("notification_ready", comment: "Notification ready")
+        case .denied, .notDetermined:
+            return NSLocalizedString("notification_missing", comment: "Notification missing")
+        }
+    }
+
+    func isPresetSelected(_ preset: Int) -> Bool {
+        Int(opacity.rounded()) == preset
+    }
+
     private func startMask() {
         guard capability.supportsInAppDimming else {
             recalculateState()
@@ -103,12 +134,17 @@ final class HomeViewModel: ObservableObject {
         }
 
         preferencesStore.isRunning = true
-        Task { await liveActivityService.start(opacity: Int(opacity)) }
+        brightnessService.engage(opacity: Int(opacity))
         recalculateState()
+        Task {
+            await requestNotificationPermissionIfNeeded()
+            await liveActivityService.start(opacity: Int(opacity))
+        }
     }
 
     private func stopMask() {
         preferencesStore.isRunning = false
+        brightnessService.restore()
         Task { await liveActivityService.stop() }
         recalculateState()
     }
@@ -118,6 +154,31 @@ final class HomeViewModel: ObservableObject {
         let granted = await notificationPermissionService.requestAuthorization()
         notificationStatus = granted ? .authorized : .denied
         startMask()
+    }
+
+    private func requestNotificationPermissionIfNeeded() async {
+        guard capability.supportsLiveActivity, notificationStatus == .notDetermined else { return }
+        preferencesStore.hasRequestedNotificationPermission = true
+        let granted = await notificationPermissionService.requestAuthorization()
+        notificationStatus = granted ? .authorized : .denied
+        recalculateState()
+    }
+
+    private func refreshFromSystem(resumeRunningSession: Bool) async {
+        capability = capabilityService.currentCapability()
+        notificationStatus = await notificationPermissionService.authorizationStatus()
+        syncFromPreferences()
+
+        if resumeRunningSession && preferencesStore.isRunning {
+            brightnessService.engage(opacity: preferencesStore.lastOpacity)
+            await liveActivityService.start(opacity: preferencesStore.lastOpacity)
+        }
+
+        recalculateState()
+    }
+
+    private func syncFromPreferences() {
+        opacity = Double(preferencesStore.lastOpacity)
     }
 
     private func recalculateState() {

@@ -9,8 +9,9 @@
 "primary_start" = "Turn on Night Veil";
 "primary_stop" = "Turn off Night Veil";
 "primary_permission" = "Allow notifications to continue";
-"capability_in_app" = "This iOS build currently supports in-app dimming mode.";
-"capability_shortcuts" = "Shortcuts can be added later through App Intents.";
+"capability_in_app" = "Night Veil enhances dimming in the foreground with a veil plus temporary screen brightness reduction.";
+"capability_shortcuts" = "Shortcuts can toggle and tune the saved Night Veil state, but iOS still will not keep a true system-wide overlay running.";
+"brightness_mode_foreground" = "When Night Veil is active, brightness is lowered temporarily and restored when the app leaves the foreground or you stop the session.";
 "notification_ready" = "Notification controls are available.";
 "notification_missing" = "Notification permission is off, so extra system surfaces may be limited.";
 "preset_label" = "%d%%";

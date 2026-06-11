@@ -38,14 +38,6 @@ struct MaskHomeState: Equatable {
             )
         }
 
-        if notificationStatus == .notDetermined {
-            return MaskHomeState(
-                primaryAction: .requestNotificationPermission,
-                overlayState: .stopped,
-                capabilityMessage: capability.summary
-            )
-        }
-
         return MaskHomeState(
             primaryAction: .start,
             overlayState: .stopped,

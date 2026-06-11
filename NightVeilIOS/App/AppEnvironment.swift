@@ -7,17 +7,20 @@ final class AppEnvironment: ObservableObject {
     let notificationPermissionService: NotificationPermissionServiceProtocol
     let capabilityService: OverlayCapabilityServiceProtocol
     let liveActivityService: MaskLiveActivityServiceProtocol
+    let brightnessService: MaskBrightnessServiceProtocol
 
     init(
         preferencesStore: MaskPreferencesStore,
         notificationPermissionService: NotificationPermissionServiceProtocol,
         capabilityService: OverlayCapabilityServiceProtocol,
-        liveActivityService: MaskLiveActivityServiceProtocol
+        liveActivityService: MaskLiveActivityServiceProtocol,
+        brightnessService: MaskBrightnessServiceProtocol
     ) {
         self.preferencesStore = preferencesStore
         self.notificationPermissionService = notificationPermissionService
         self.capabilityService = capabilityService
         self.liveActivityService = liveActivityService
+        self.brightnessService = brightnessService
     }
 
     static func bootstrap() -> AppEnvironment {
@@ -25,12 +28,14 @@ final class AppEnvironment: ObservableObject {
         let capabilityService = OverlayCapabilityService()
         let liveActivityService = MaskLiveActivityService()
         let notificationPermissionService = NotificationPermissionService()
+        let brightnessService = MaskBrightnessService(preferencesStore: preferencesStore)
 
         return AppEnvironment(
             preferencesStore: preferencesStore,
             notificationPermissionService: notificationPermissionService,
             capabilityService: capabilityService,
-            liveActivityService: liveActivityService
+            liveActivityService: liveActivityService,
+            brightnessService: brightnessService
         )
     }
 
@@ -39,7 +44,8 @@ final class AppEnvironment: ObservableObject {
             preferencesStore: preferencesStore,
             notificationPermissionService: notificationPermissionService,
             capabilityService: capabilityService,
-            liveActivityService: liveActivityService
+            liveActivityService: liveActivityService,
+            brightnessService: brightnessService
         )
     }
 }
